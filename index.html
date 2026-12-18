@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fff4da">
   <title>Zijian Wei · 魏子健 | Statistics at SJTU</title>
-  <meta name="description" content="Zijian Wei (魏子健), PhD student in statistics at Shanghai Jiao Tong University. Multiple testing, false discovery rate control, change-point detection and text watermarking.">
+  <meta name="description" content="Zijian Wei (魏子健), PhD student in statistics at Shanghai Jiao Tong University. Multiple testing, false discovery rate control, change-point detection and watermark detection.">
   <link rel="icon" href="cat.svg">
   <link rel="preload" href="statistics.webp" as="image">
-  <link rel="stylesheet" href="style.css?v=minhang">
+  <link rel="stylesheet" href="style.css?v=recent">
   <script defer src="photos.js?v=portrait"></script>
   <script defer src="site.js?v=minhang"></script>
   <script defer src="night.js?v=minhang"></script>
@@ -32,7 +32,7 @@
       <a class="brand" href="#about"><img src="cat.svg" width="44" height="44" alt="">Zijian Wei</a>
       <nav aria-label="Navigation">
         <a href="#about" aria-current="location"><span lang="en">About</span><span lang="zh">关于我</span></a>
-        <a href="#publications"><span lang="en">Publications</span><span lang="zh">论文</span></a>
+        <a href="#publications"><span lang="en">Recent works</span><span lang="zh">近期工作</span></a>
         <a href="mailto:sjtu_wescan@sjtu.edu.cn"><span lang="en">Contact</span><span lang="zh">联系我</span></a>
       </nav>
       <button class="language enhanced" type="button"><svg class="icon"><use href="#globe"/></svg><span lang="en">中文</span><span lang="zh">EN</span></button>
@@ -44,10 +44,10 @@
         <h1 id="name"><span class="latin">Zijian Wei<svg class="swoosh" viewBox="0 0 360 22" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M1 15Q95 -1 242 3Q363 6 358 10Q337 10 292 8Q118 3 2 19Q-1 18 1 15ZM107 19Q178 9 311 12Q336 14 284 15Q202 14 107 21Z"/></svg></span>
           <span class="han">魏子健<svg aria-hidden="true" viewBox="0 0 30 32"><path d="m3 14 6-11m2 16 14-9m-9 16 11-1"/></svg></span>
         </h1>
-        <div class="role"><span lang="en">PhD Student in Statistics</span><span lang="zh">统计学博士生</span></div>
-        <div class="school"><span lang="en">School of Mathematical Sciences<br>Shanghai Jiao Tong University</span><span lang="zh">上海交通大学数学科学学院</span></div>
-        <p class="bio" lang="en">I study multiple testing and false discovery rate control, with applications to change-point detection and watermarking in AI-generated text.</p>
-        <p class="bio" lang="zh"><span>我研究多重检验与错误发现率控制，</span><span>关注如何定位时间序列中的变点，</span><span>以及如何识别 AI 生成文本中带有水印的片段。</span></p>
+        <p class="bio profile" lang="en">I am a <strong>Ph.D. student in Statistics</strong> at Shanghai Jiao Tong University’s <a href="https://www.math.sjtu.edu.cn/" target="_blank" rel="noopener">School of Mathematical Sciences</a>, advised by <a class="advisor" href="https://sites.google.com/view/haojieren" target="_blank" rel="noopener">Prof. Haojie Ren</a>. I am currently visiting <a class="host" href="https://cde.nus.edu.sg/isem/staff/chen-nan-2/" target="_blank" rel="noopener">Prof. Nan Chen</a> at the <a href="https://cde.nus.edu.sg/" target="_blank" rel="noopener">College of Design and Engineering</a>, National University of Singapore.</p>
+        <p class="bio profile" lang="zh">我是<a href="https://www.math.sjtu.edu.cn/" target="_blank" rel="noopener">上海交通大学数学科学学院</a>的<strong>统计学博士生</strong>，师从<a class="advisor" href="https://sites.google.com/view/haojieren" target="_blank" rel="noopener">任好洁教授</a>。目前，我在<a href="https://cde.nus.edu.sg/" target="_blank" rel="noopener">新加坡国立大学设计与工程学院</a> <a class="host" href="https://cde.nus.edu.sg/isem/staff/chen-nan-2/" target="_blank" rel="noopener">Nan Chen 副教授</a>的课题组访学。</p>
+        <p class="bio research" lang="en">My research focuses on multiple testing and false discovery rate control, with applications to change-point detection and watermark detection.</p>
+        <p class="bio research" lang="zh">我的研究方向是多重检验与错误发现率控制，主要应用于变点检测和水印检测。</p>
         <div class="contact">
           <a class="button primary" href="https://scholar.google.com/citations?user=G1KJ0OoAAAAJ&amp;hl=en" target="_blank" rel="noopener"><svg class="icon"><use href="#scholar"/></svg><span lang="en">Google Scholar</span><span lang="zh">谷歌学术</span></a>
           <a class="button" href="https://github.com/zijianwei01" target="_blank" rel="noopener"><svg class="icon"><use href="#github"/></svg>GitHub</a>
@@ -68,7 +68,7 @@
         <img src="sjtu-gate.webp" width="320" height="272" alt="" draggable="false">
       </button>
       <div class="chapter-head">
-        <h2 id="papers-title"><img src="books.webp" width="55" height="55" alt=""><span lang="en">Publications</span><span lang="zh">学术论文</span></h2>
+        <h2 id="papers-title"><img src="books.webp" width="55" height="55" alt=""><span lang="en">Recent works</span><span lang="zh">近期工作</span></h2>
         <div class="filters enhanced" role="group" aria-labelledby="papers-title">
           <button data-filter="all" aria-pressed="true"><span lang="en">All</span><span lang="zh">全部</span></button>
           <button data-filter="conference" aria-pressed="false"><span lang="en">Conference</span><span lang="zh">会议论文</span></button>
@@ -82,7 +82,6 @@
             <h3><a href="https://arxiv.org/abs/2610.11625" target="_blank" rel="noopener">FissionGuard: Testing Local Watermark Proportions with FDR Control</a></h3>
             <p class="authors"><strong>Zijian Wei</strong>, Yajie Bao, Haojie Ren, Zhen Chen</p>
             <div class="actions">
-              <a href="https://arxiv.org/abs/2610.11625" target="_blank" rel="noopener">arXiv 2026 <svg class="icon"><use href="#diagonal"/></svg></a>
               <a href="https://arxiv.org/pdf/2610.11625" target="_blank" rel="noopener"><svg class="icon"><use href="#pdf"/></svg>PDF</a>
             </div>
             <div class="summary" hidden>
@@ -99,7 +98,7 @@
           </div>
         </article>
         <article data-category="preprint" id="gaussian">
-          <a class="venue" href="https://arxiv.org/abs/2611.40273" target="_blank" rel="noopener">arXiv 2026</a>
+          <span class="venue"><span lang="en">Preprint</span><span lang="zh">预印本</span> 2026</span>
           <div>
             <h3><a href="https://arxiv.org/abs/2611.40273" target="_blank" rel="noopener">Uniform FDR consistency of the Benjamini-Hochberg procedure under Gaussian dependence</a></h3>
             <p class="authors"><strong>Zijian Wei</strong></p>
@@ -120,7 +119,7 @@
           </div>
         </article>
         <article data-category="preprint" id="pois">
-          <a class="venue" href="https://arxiv.org/abs/2610.10271" target="_blank" rel="noopener">arXiv 2026</a>
+          <span class="venue"><span lang="en">Preprint</span><span lang="zh">预印本</span> 2026</span>
           <div>
             <h3><a href="https://arxiv.org/abs/2610.10271" target="_blank" rel="noopener">Interval Localization for Multiple Change-points with Error Rate Control</a></h3>
             <p class="authors"><strong>Zijian Wei</strong>, Yajie Bao, Haojie Ren, Nan Chen</p>
@@ -146,7 +145,6 @@
             <h3><a href="https://proceedings.mlr.press/v267/zhang25cd.html" target="_blank" rel="noopener">e-GAI: e-value-based Generalized α-Investing for Online False Discovery Rate Control</a></h3>
             <p class="authors">Yifan Zhang, <strong>Zijian Wei</strong>, Haojie Ren, Changliang Zou</p>
             <div class="actions">
-              <a href="https://arxiv.org/abs/2506.01452" target="_blank" rel="noopener">arXiv <svg class="icon"><use href="#diagonal"/></svg></a>
               <a href="https://arxiv.org/pdf/2506.01452" target="_blank" rel="noopener"><svg class="icon"><use href="#pdf"/></svg>PDF</a>
               <a href="https://github.com/zijianwei01/e-GAI" target="_blank" rel="noopener"><svg class="icon"><use href="#github"/></svg><span lang="en">Code</span><span lang="zh">代码</span></a>
             </div>
