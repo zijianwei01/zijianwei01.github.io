@@ -1,5 +1,5 @@
 @font-face{font-family:Cap;src:url(caprasimo.woff2) format('woff2');font-display:swap}
-@font-face{font-family:Kuaile;src:url(kuaile.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Kuaile;src:url(kuaile.woff2?v=siyuan) format('woff2');font-display:swap}
 @font-face{font-family:Nunito;src:url(nunito.woff2) format('woff2');font-weight:400 900;font-display:swap}
 :root{--ink:#40261c;--rust:#b83c22;--red:#d44425;--butter:#ffce64;--paper:#fff4dd;--muted:#614632;--rule:#c8a981;--display:Cap,Kuaile,Georgia,serif;--body:Nunito,'PingFang SC','Microsoft YaHei',sans-serif;--width:min(86%,1140px);--bar:80px;color:var(--ink);font:550 17px/1.52 var(--body);scroll-padding-top:var(--bar);background:#fff8e9}
 *{box-sizing:border-box}
@@ -95,7 +95,7 @@ h1{font-weight:400;line-height:1.04;display:flex;gap:clamp(14px,1.75vw,24px);ali
 .portrait{position:relative;width:100%;padding:2.7% 2.7% 5.2%;transform:rotate(-3.5deg);background:#fffcf2;border-radius:1.3%;box-shadow:0 5px 9px #4b280f21,0 2px 2px #5f3b1a22,0 0 0 1px #9a734740}
 #direct-portrait{display:block;width:100%;aspect-ratio:3/4;height:auto;object-fit:contain}
 .sticker{width:24.5%;position:absolute;left:-6.5%;top:-4%;transform:rotate(-9deg);filter:drop-shadow(0 2px 2px #45210f40);pointer-events:none}
-.hero-art{display:block;width:37%;height:auto;position:absolute;right:-17%;bottom:-4.7%;pointer-events:none;filter:drop-shadow(-1px -1px 0 #fff9e5) drop-shadow(1px 1px 0 #fff9e5) drop-shadow(0 3px 2px #46200840)}
+.hero-art{display:block;width:37%;height:auto;position:absolute;right:-21%;bottom:-7%;pointer-events:none;filter:drop-shadow(-1px -1px 0 #fff9e5) drop-shadow(1px 1px 0 #fff9e5) drop-shadow(0 3px 2px #46200840)}
 @media(min-width:791px){.bio[lang=zh]{max-width:26em}}
 .venue{background:#ffe4c9;color:#9d321d;border:1.4px solid #c25937;border-radius:7px;text-align:center;justify-self:start;font-size:14px;font-weight:900;line-height:1.4;letter-spacing:.01em;padding:4px 10px;min-width:94px;white-space:nowrap;display:inline-block}
 [data-category=preprint] .venue{color:#285674;background:#e0eef4;border-color:#6a93a9}
@@ -123,7 +123,8 @@ footer::before{content:"";position:absolute;inset:0 0 auto;height:2px;background
 @media print{.plush,.thread{display:none}}
 .chapter-head{justify-content:space-between;margin-bottom:10px;gap:12px}
 h2{gap:14px;font:400 clamp(30px,3.1vw,43px)/1.12 var(--display);letter-spacing:-.025em}
-h2 img{mix-blend-mode:multiply;transform:rotate(-5deg);width:1.3em}
+#papers-title{flex:none;white-space:nowrap}
+#papers-title span[lang=zh]{font-family:Kuaile,"PingFang SC",sans-serif;letter-spacing:.035em;line-height:1.18}
 .filters{gap:5px;padding:3px}
 .filters button{padding:6px 15px;border-radius:999px;font-size:15px;font-weight:800;line-height:1.45;border:1.6px solid transparent}
 .filters button[aria-pressed=true]{background:var(--butter);border-color:var(--ink);box-shadow:0 2px 0 var(--ink)}
