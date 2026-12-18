@@ -30,12 +30,12 @@ nav a[aria-current]{color:var(--rust)}
 nav a[aria-current]::after{content:"";position:absolute;left:-2%;width:104%;height:5px;bottom:6px;background:var(--red);transform:rotate(-2deg);clip-path:polygon(1% 41%,38% 5%,86% 20%,100% 40%,97% 76%,36% 73%,0 100%)}
 .language{gap:6px;justify-content:center;font-size:15px;font-weight:800;margin-left:clamp(25px,3.6vw,54px);padding:6px 12px;background:#fff8e6;border:1.6px solid #5b3a25;border-radius:100px;box-shadow:0 1px 0 var(--ink);min-width:77px}
 .language:hover,.button:not(.primary):hover,.close:hover{background:#ffe3a0}
-.hero{display:grid;grid-template-columns:48% 52%;align-items:center;padding:clamp(44px,5.1vw,72px) 0 clamp(45px,5vw,70px)}
+.hero{display:grid;grid-template-columns:47.7% 52.3%;align-items:center;padding-block:clamp(54px,5vw,72px) clamp(62px,5.3vw,76px)}
 .intro{z-index:1}
-h1{font-weight:400;line-height:1.04;display:flex;gap:clamp(14px,1.75vw,26px);align-items:center;margin:0 0 29px -2px;white-space:nowrap}
-.latin{font:400 clamp(46px,5.75vw,82px)/1.02 var(--display);letter-spacing:-.022em;position:relative}
+h1{font-weight:400;line-height:1.04;display:flex;gap:clamp(14px,1.75vw,24px);align-items:center;margin:0 0 29px -2px;white-space:nowrap}
+.latin{font:400 clamp(46px,5.75vw,78px)/1.02 var(--display);letter-spacing:-.022em;position:relative}
 .swoosh{position:absolute;bottom:-.18em;left:0;width:101%;height:.255em;color:var(--red)}
-.han{font:400 clamp(26px,2.35vw,35px)/1.2 Kuaile,'PingFang SC',sans-serif;position:relative;transform:rotate(-6deg);margin-top:.43em}
+.han{font:400 clamp(26px,2.35vw,32px)/1.2 Kuaile,'PingFang SC',sans-serif;position:relative;transform:rotate(-6deg);margin-top:.43em}
 .han svg{width:.68em;position:absolute;right:-.5em;top:-.43em;fill:none;stroke:var(--red);stroke-width:3.6;stroke-linecap:round}
 .role{font-weight:850;color:#a6361d;font-size:clamp(21px,1.75vw,25px);line-height:1.35;margin-bottom:4px;letter-spacing:-.02em}
 .school{font-size:clamp(17px,1.4vw,20px);font-weight:700;line-height:1.47}
@@ -49,9 +49,14 @@ h1{font-weight:400;line-height:1.04;display:flex;gap:clamp(14px,1.75vw,26px);ali
 .button:hover{transform:translateY(-2px);box-shadow:1px 5px 0 var(--ink);color:var(--ink)}
 .primary:hover{background:#b7351b;color:white}
 .button:active{transform:translateY(2px);box-shadow:none}
-.scene{position:relative;width:107%;margin-left:-3%}
-#open-photo{display:block;width:100%;cursor:zoom-in}
-.hero-art{width:100%;pointer-events:none}
+/* The portrait, sticker, and illustration share one responsive footprint. */
+.scene{position:relative;margin-left:1%;width:101%;aspect-ratio:1.47;isolation:isolate}
+#open-photo{display:block;cursor:zoom-in;width:46%;position:absolute;left:1.7%;top:1.7%;padding:1.32% 1.32% 2.7%;transform:rotate(-4deg);background:#fffcf2;border-radius:1.3%;box-shadow:0 5px 9px #4b280f21,0 2px 2px #5f3b1a22,0 0 0 1px #9a734740}
+#direct-portrait{display:block;width:100%;aspect-ratio:3/4;height:auto;object-fit:contain}
+.sticker{width:28%;position:absolute;left:-7.5%;top:-5%;transform:rotate(-9deg);filter:drop-shadow(0 2px 2px #45210f40);pointer-events:none}
+.hero-art{width:66.8%;position:absolute;right:-1.3%;bottom:1.3%;pointer-events:none;filter:drop-shadow(-1px 3px 1.5px #46200816)}
+@media(min-width:791px){.bio[lang=zh]{text-wrap:balance;max-width:26em}}
+@media(min-width:1080px){.bio[lang=zh] span{display:block}}
 .venue{background:#ffe4c9;color:#9d321d;border:1.4px solid #c25937;border-radius:7px;text-align:center;justify-self:start;font-size:14px;font-weight:900;line-height:1.4;letter-spacing:.01em;padding:4px 10px;min-width:94px;white-space:nowrap;display:inline-block}
 [data-category=preprint] .venue{color:#285674;background:#e0eef4;border-color:#6a93a9}
 a.venue:hover{text-decoration:underline;text-underline-offset:3px}
@@ -123,9 +128,10 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 ui-monospace,monos
  :root{--width:90%;--bar:73px}
  .button{padding:9px 12px;font-size:15px;gap:6px}
  .contact{gap:10px}
- .scene{width:103%;margin-left:-1%}
- .hero{grid-template-columns:51% 49%}
- .bio{font-size:16.5px}
+ .scene{width:102%;margin-left:-1.8%}
+ .hero{grid-template-columns:50.5% 49.5%}
+ .hero-art{right:-.5%}
+ .bio{font-size:16.5px;margin-right:7%}
  .latin{font-size:6.05vw}
  .han{font-size:2.65vw}
 }
@@ -135,21 +141,21 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 ui-monospace,monos
  .role{font-size:20px}
  .school{font-size:16px}
  .bio{margin-top:16px;margin-bottom:20px}
- .hero{padding:40px 0}
  .actions{column-gap:14px}
  .filters button{padding:6px 11px;font-size:14px}
 }
 @media(max-width:790px){
  :root{--bar:66px;--width:min(90%,630px)}
- .hero{display:flex;flex-direction:column;gap:26px;padding:38px 0 30px}
- .intro{text-align:center;width:100%}
+ .hero{display:flex;flex-direction:column;text-align:center;padding:30px 0 62px}
+ .intro{display:contents}
  .contact,h1{justify-content:center}
- .scene{width:88%;max-width:440px;margin-left:0}
- .bio{margin:15px auto 20px;max-width:480px}
- .bio[lang=zh]{text-align:left}
+ .scene{order:1;width:98%;max-width:420px;margin:31px auto 0}
+ .bio,.bio[lang=zh]{order:2;max-width:465px;margin:17px 0;line-height:1.66;text-wrap:pretty;text-align:left}
+ .contact{order:3}
+ .button{white-space:nowrap}
  .latin{font-size:clamp(40px,9.4vw,64px)}
  .han{font-size:clamp(21px,4.8vw,32px)}
- h1{margin:0 0 23px;gap:16px}
+ h1{margin:0 0 21px;gap:16px}
  .school{font-size:17px}
  .role{font-size:21px}
  .brand{font-size:21px;gap:6px}
@@ -175,11 +181,9 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 ui-monospace,monos
  nav a{font-size:clamp(13px,3.6vw,16px)}
  .language{min-width:48px;padding:4px 8px;margin-left:0;font-size:14px}
  .language .icon{display:none}
- .hero{gap:27px;padding-top:34px}
- .bio{font-size:16px;line-height:1.52;text-wrap:balance}
+ .bio{font-size:16px}
  .contact{gap:9px}
  .button{padding:9px 11px;border-radius:11px}
- .scene{width:99%}
  .chapter-head{align-items:flex-start;flex-direction:column;gap:16px;margin-bottom:0}
  .filters{padding:0;gap:4px}
  .filters button{font-size:14px;padding:5px 12px}
@@ -192,7 +196,6 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 ui-monospace,monos
  footer a[href^=mailto]{order:3;width:100%}
 }
 @media(max-width:420px){
- .hero{padding-top:31px}
  .contact{gap:7px}
  .button{font-size:13.5px;gap:5px;padding:9px 10px}
  .role{font-size:19px}
@@ -217,7 +220,8 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 ui-monospace,monos
  body{background:white}
  .wrap{width:100%}
  .hero{display:grid;grid-template-columns:65% 35%;padding:0 0 18px}
- .intro{text-align:left}
+ .intro{display:block;text-align:left}
+ .scene{margin-block:0}
  h1{justify-content:start}
  .chapter{padding:15px 0}
  article:not([hidden]){display:grid!important;grid-template-columns:95px 1fr;break-inside:avoid;padding:12px 0}
@@ -229,7 +233,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 ui-monospace,monos
   .contact .button .icon{font-size:1em}
 }
 /* The page seam and the night sky share a background while opening. */
-#peek,#night{position:fixed;inset:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;padding:0;margin:0;overflow:hidden;background:#091a48 url(campus.webp) center bottom/cover no-repeat;color:#fff9da;border:0;border-radius:0;box-shadow:none;touch-action:none;overscroll-behavior:none}
+#peek,#night{position:fixed;inset:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;padding:0;margin:0;overflow:hidden;isolation:isolate;--campus:url(campus.webp?v=minhang);--panorama:url(gate-lettering.svg),var(--campus);background:#091a48 center bottom/cover no-repeat;background-image:var(--panorama);color:#fff9da;border:0;border-radius:0;box-shadow:none;touch-action:none;overscroll-behavior:none}
 #peek{z-index:7;pointer-events:none}
 #night::backdrop{background:transparent}
 #night canvas{display:block;width:100%;height:100%;cursor:crosshair}
@@ -239,8 +243,32 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 ui-monospace,monos
 #night[open] .wish{animation:fade-hint 6s both}
 #night.tapped .wish{visibility:hidden}
 @keyframes fade-hint{0%,12%,100%{opacity:0}24%,77%{opacity:1}}
-@media(max-aspect-ratio:1/1){#night,#peek{background-position:13% bottom}}
+/* Keep the entire waterfront in view on portrait screens. Blend the same
+   painting's upper sky into the panorama without scaling down the moon. */
+@media(max-aspect-ratio: 159/100){
+  #night,#peek{
+    background:linear-gradient(transparent 27%,#091e57 36%),var(--campus) 19% top/cover no-repeat;
+    background-color:#091e57;
+  }
+  #night::after,#peek::after{
+    content:"";position:absolute;z-index:-2;inset:0;
+    background:var(--campus) 58% 38%/auto 360% no-repeat;
+    mask-image:linear-gradient(transparent 26%,#000 38%);
+  }
+  #night::before,#peek::before{
+    content:"";position:absolute;z-index:-1;left:0;bottom:0;width:100%;aspect-ratio:1585/992;
+    background:center bottom/100% 100% no-repeat;background-image:var(--panorama);
+    mask-image:linear-gradient(transparent 27%,#000 35%);
+  }
+}
+@media(max-aspect-ratio: 1/1){.wish{bottom:43vw}}
+@media(min-aspect-ratio: 19/10){
+  #night,#peek{background-size:100% 118%}
+}
 @media(prefers-reduced-motion:reduce){#night[open] .wish{animation:none}}
 
-@media(max-width:790px){.hero{padding-bottom:56px}}
-@media(min-width:791px) and (max-width:960px){.hero{padding-bottom:52px}}
+@media(max-width:360px){
+ .contact{gap:5px}
+ .contact .button{padding-inline:6px;font-size:12px}
+ .latin{font-size:34px}
+}

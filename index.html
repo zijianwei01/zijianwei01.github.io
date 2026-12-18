@@ -8,10 +8,10 @@
   <meta name="description" content="Zijian Wei (魏子健), PhD student in statistics at Shanghai Jiao Tong University. Multiple testing, false discovery rate control, change-point detection and text watermarking.">
   <link rel="icon" href="cat.svg">
   <link rel="preload" href="statistics.webp" as="image">
-  <link rel="stylesheet" href="style.css?v=portrait">
+  <link rel="stylesheet" href="style.css?v=minhang">
   <script defer src="photos.js?v=portrait"></script>
-  <script defer src="site.js?v=portrait"></script>
-  <script defer src="night.js"></script>
+  <script defer src="site.js?v=minhang"></script>
+  <script defer src="night.js?v=minhang"></script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
@@ -47,7 +47,7 @@
         <div class="role"><span lang="en">PhD Student in Statistics</span><span lang="zh">统计学博士生</span></div>
         <div class="school"><span lang="en">School of Mathematical Sciences<br>Shanghai Jiao Tong University</span><span lang="zh">上海交通大学数学科学学院</span></div>
         <p class="bio" lang="en">I study multiple testing and false discovery rate control, with applications to change-point detection and watermarking in AI-generated text.</p>
-        <p class="bio" lang="zh">我研究多重检验与错误发现率控制，关注如何定位时间序列中的变点，以及如何识别 AI 生成文本中带有水印的片段。</p>
+        <p class="bio" lang="zh"><span>我研究多重检验与错误发现率控制，</span><span>关注如何定位时间序列中的变点，</span><span>以及如何识别 AI 生成文本中带有水印的片段。</span></p>
         <div class="contact">
           <a class="button primary" href="https://scholar.google.com/citations?user=G1KJ0OoAAAAJ&amp;hl=en" target="_blank" rel="noopener"><svg class="icon"><use href="#scholar"/></svg><span lang="en">Google Scholar</span><span lang="zh">谷歌学术</span></a>
           <a class="button" href="https://github.com/zijianwei01" target="_blank" rel="noopener"><svg class="icon"><use href="#github"/></svg>GitHub</a>
@@ -56,8 +56,10 @@
       </div>
       <div class="scene">
         <button id="open-photo" type="button" aria-haspopup="dialog" aria-controls="viewer" disabled>
-          <img class="hero-art" src="statistics.webp" width="1536" height="1024" fetchpriority="high" alt="An orange tabby studying statistics beside a little Eason Chan figurine holding red and blue balloons">
+          <img id="direct-portrait" src="zijian-wei.jpg" width="2736" height="3648" fetchpriority="high" alt="Zijian Wei">
+          <img class="sticker" src="fear-and-dreams.svg" width="200" height="200" alt="" draggable="false">
         </button>
+        <img class="hero-art" src="statistics.webp" width="1332" height="888" fetchpriority="high" alt="An orange tabby studying statistics beside a little Eason Chan figurine holding red and blue balloons">
       </div>
     </section>
     <section id="publications" class="wrap chapter" aria-labelledby="papers-title">

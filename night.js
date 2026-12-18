@@ -279,9 +279,10 @@
   }
   function launch(){
     const id=serial++,duration=.75+Math.random()*.43;
-    const x=w*(.15+((id*.381966+.1)%1)*.7);
-    const y=h*(.19+Math.random()*.31);
-    shells.push({x,y,id,duration,age:0,origin:x+(Math.random()-.5)*w*.22,base:h*(.81+Math.random()*.12),size:.59+Math.random()*.54});
+    // Keep automatic shells clear of the gate and clock tower on the left.
+    const x=w*(.16+((id*.381966+.1)%1)*.69);
+    const y=h*(.19+Math.random()*(w > h && x < .5*w ? .14 : .31));
+    shells.push({x,y,id,duration,age:0,origin:Math.max(w>h ? w*.5 : 0,x+(Math.random()-.5)*w*.22),base:h*(.76+Math.random()*.08),size:.59+Math.random()*.54});
   }
   function fireworks(t,dt){
     const still=motion.matches;
@@ -355,13 +356,13 @@
     last=performance.now();time=0;nextLaunch=.18;serial=3;
     particles=[];glows=[];shells=[];
     stars=Array.from({length:Math.min(146,Math.floor(w*h/5500)+36)},(_,i)=>({
-      x:Math.random(),y:Math.random()*.75,size:Math.random()**3*4.2+.6,phase:Math.random()*TAU,speed:1+Math.random()*2,c:colors[i%colors.length]
+      x:Math.random(),y:Math.random()*(w>h ? .40 : .75),size:Math.random()**3*4.2+.6,phase:Math.random()*TAU,speed:1+Math.random()*2,c:colors[i%colors.length]
     }));
     burst(.49*w,.29*h,0,1.16,.34);
     burst(.76*w,.45*h,2,.71,.34);
-    burst(.22*w,.51*h,1,.69,.21);
+    burst(.22*w, w>h ? .34*h : .51*h, 1,.69,.21);
     if(!motion.matches){
-      shells.push({x:.34*w,y:.36*h,id:3,duration:.93,age:.29,origin:.38*w,base:.86*h,size:.8},
+      shells.push({x:.39*w,y:.38*h,id:3,duration:.93,age:.29,origin:.53*w,base:.80*h,size:.8},
                   {x:.71*w,y:.23*h,id:4,duration:1.21,age:.09,origin:.64*w,base:.85*h,size:1});
       serial=5;
     }

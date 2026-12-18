@@ -12,12 +12,12 @@ function setLanguage(lang){
   one('nav').setAttribute('aria-label',label('Navigation','导航'));
   one('.hero-art').alt=label('An orange tabby studying statistics beside a little Eason Chan figurine holding red and blue balloons','橘猫在书桌前学统计，陈奕迅大头仔坐在书堆上，手里拿着红蓝气球');
   const photoButton=one('#open-photo');
-  photoButton.title=label('View photo of Zijian Wei','查看魏子健的照片');
+  photoButton.title=label('Enlarge photo of Zijian Wei','放大查看魏子健的照片');
   photoButton.setAttribute('aria-label',photoButton.title);
   const plush=one('.plush');
   plush.title=label('Drag me to the far right','沿虚线拖到最右边');
   plush.setAttribute('aria-label',label('Drag to the far right or press Enter to open the night sky','把玩偶沿虚线拖到最右边，或按回车键打开星空'));
-  one('#night').setAttribute('aria-label',label('Night sky over Shanghai','上海夜空'));
+  one('#night').setAttribute('aria-label',label('Fireworks over the Minhang East Gate and Lujiazui','闵行东大门与陆家嘴上空的烟花'));
   all('.close').forEach(b=>b.setAttribute('aria-label',label('Close','关闭')));
   try{localStorage.setItem('zw-language',html.lang)}catch{}
 }
@@ -88,7 +88,10 @@ all('dialog:not(#night)').forEach(d=>{
   });
 });
 const viewer=one('#viewer'),portrait=one('#viewer img'),openPhoto=one('#open-photo');
+const cover=one('#direct-portrait');
 const photoList=(window.photos||[]).filter(p=>p.src);
+if(!photoList.length&&cover.getAttribute('src'))photoList.push({src:cover.getAttribute('src'),en:'Zijian Wei',zh:'魏子健'});
+if(photoList.length&&cover.getAttribute('src')!==photoList[0].src)cover.src=photoList[0].src;
 const photoOptions=one('.photo-options',viewer),loading=one('.loading-photo',viewer);
 const captionFor=p=>label(p.en||p.zh,p.zh||p.en)||label('Photo','照片');
 function choosePhoto(photo){
