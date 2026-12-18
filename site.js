@@ -13,7 +13,10 @@ function setLanguage(lang){
   html.lang=lang==='zh'?'zh':'en';
   one('.language').setAttribute('aria-label',label('切换到中文','Switch to English'));
   one('nav').setAttribute('aria-label',label('Navigation','导航'));
-  one('.hero-art').alt=label('An orange tabby studying statistics beside a little Eason Chan figurine holding red and blue balloons','橘猫在书桌前学统计，陈奕迅大头仔坐在书堆上，手里拿着红蓝气球');
+  for(const link of all('.game-link')){
+    const path=link.getAttribute('href').split('?')[0];
+    link.href=path+'?lang='+html.lang;
+  }
   portrait.alt=label(photo?.en||'Zijian Wei',photo?.zh||'魏子健');
   const plush=one('.plush');
   plush.title=label('Drag me to the far right','沿虚线拖到最右边');

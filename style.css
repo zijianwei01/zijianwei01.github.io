@@ -30,8 +30,8 @@ nav a[aria-current]{color:var(--rust)}
 nav a[aria-current]::after{content:"";position:absolute;left:-2%;width:104%;height:5px;bottom:6px;background:var(--red);transform:rotate(-2deg);clip-path:polygon(1% 41%,38% 5%,86% 20%,100% 40%,97% 76%,36% 73%,0 100%)}
 .language{gap:6px;justify-content:center;font-size:15px;font-weight:800;margin-left:clamp(25px,3.6vw,54px);padding:6px 12px;background:#fff8e6;border:1.6px solid #5b3a25;border-radius:100px;box-shadow:0 1px 0 var(--ink);min-width:77px}
 .language:hover,.button:not(.primary):hover,.close:hover{background:#ffe3a0}
-.hero{display:grid;grid-template-columns:47.7% 52.3%;align-items:center;padding-block:clamp(54px,5vw,72px) clamp(62px,5.3vw,76px)}
-.intro{z-index:1}
+.hero{display:grid;grid-template-columns:52% 48%;align-items:center;padding-block:clamp(54px,5vw,72px) clamp(62px,5.3vw,76px)}
+.intro{z-index:1;min-width:0}
 h1{font-weight:400;line-height:1.04;display:flex;gap:clamp(14px,1.75vw,24px);align-items:center;margin:0 0 29px -2px;white-space:nowrap}
 .latin{font:400 clamp(46px,5.75vw,78px)/1.02 var(--display);letter-spacing:-.022em;position:relative}
 .swoosh{position:absolute;bottom:-.18em;left:0;width:101%;height:.255em;color:var(--red)}
@@ -44,7 +44,8 @@ h1{font-weight:400;line-height:1.04;display:flex;gap:clamp(14px,1.75vw,24px);ali
 .profile a:hover{text-decoration-color:currentColor}
 .advisor,.host{white-space:nowrap}
 .research{margin-block:15px 26px}
-.contact{gap:13px;flex-wrap:wrap}
+.contact{gap:clamp(5px,1.65%,10px);width:100%;container-type:inline-size}
+.contact>a{--game-size:47px;height:var(--game-size);white-space:nowrap}
 .button{gap:8px;padding:10px 16px;justify-content:center;font-size:16px;font-weight:850;border:2px solid var(--ink);border-radius:13px;box-shadow:1px 3px 0 var(--ink);background:#fff8e6;line-height:1.45;transition:box-shadow .15s,background-color .15s,transform .15s}
 .button .icon{font-size:17px}
 .primary{background:var(--red);color:white}
@@ -52,12 +53,49 @@ h1{font-weight:400;line-height:1.04;display:flex;gap:clamp(14px,1.75vw,24px);ali
 .button:hover{transform:translateY(-2px);box-shadow:1px 5px 0 var(--ink);color:var(--ink)}
 .primary:hover{background:#b7351b;color:white}
 .button:active{transform:translateY(2px);box-shadow:none}
-/* The portrait, sticker, and illustration share one responsive footprint. */
-.scene{position:relative;margin-left:1%;width:101%;aspect-ratio:1.47;isolation:isolate}
-.portrait{width:46%;position:absolute;left:1.7%;top:1.7%;padding:1.32% 1.32% 2.7%;transform:rotate(-4deg);background:#fffcf2;border-radius:1.3%;box-shadow:0 5px 9px #4b280f21,0 2px 2px #5f3b1a22,0 0 0 1px #9a734740}
+/* Small game covers use the same outline and raised edge as the contact buttons. */
+.game-link{position:relative;flex:0 0 var(--game-size);height:var(--game-size);border-radius:13px;border:2px solid var(--ink);background:linear-gradient(145deg,#ffefad,#ffad51);box-shadow:1px 3px 0 var(--ink);--glow:#ffa319;--rim:#fff2a1;--edge:#e6860c;transition:box-shadow .18s,border-color .18s,transform .18s}
+.game-link.pond{background:linear-gradient(145deg,#fff9d6,#8cdecf 70%);--glow:#20c6c0;--rim:#b9fff2;--edge:#067e89}
+.game-link svg{width:100%;height:100%;display:block;border-radius:11px}
+.game-tip{position:absolute;bottom:calc(100% + 11px);left:50%;transform:translate(-50%,4px);opacity:0;pointer-events:none;width:max-content;padding:5px 10px;border-radius:7px;background:var(--ink);color:#fff9e7;font-size:13px;font-weight:750;box-shadow:0 2px 5px #53241124;transition:opacity .16s,transform .16s}
+.game-tip:after{content:"";position:absolute;top:100%;left:50%;translate:-50% 0;border:5px solid transparent;border-top-color:var(--ink)}
+.game-link:is(:hover,:focus-visible){border-color:var(--edge);box-shadow:0 0 0 2px var(--rim),0 0 10px 3px var(--glow),1px 4px 0 var(--ink);transform:translateY(-2px);z-index:2}
+.game-link:is(:hover,:focus-visible) .game-tip{opacity:1;transform:translate(-50%,0)}
+.game-link:active{transform:translateY(1px)}
+/* Fit the five controls to the intro column, including on narrow phones. */
+@container (max-width:570px){
+ .contact>a{--game-size:44px}
+ .contact .button{padding-inline:10px;gap:6px;font-size:15px}
+}
+@container (max-width:500px){
+ .contact>a{--game-size:42px}
+ .contact .button{padding-inline:8px;gap:5px;font-size:14px}
+ .contact .button .icon{font-size:15px}
+}
+@container (max-width:450px){
+ .contact a[aria-label=GitHub]{padding:0;width:var(--game-size)}
+ .contact a[aria-label=GitHub] span{display:none}
+ .contact a[aria-label=GitHub] svg{width:21px;height:21px}
+ .game-link{border-radius:11px}
+ .game-link svg{border-radius:9px}
+}
+@container (max-width:395px){
+ .contact .prefix{position:absolute;clip-path:inset(50%);width:1px;overflow:hidden}
+ .contact .button{padding-inline:7px;gap:4px;font-size:13.5px}
+}
+@container (max-width:335px){
+ .contact>a{--game-size:39px}
+ .contact .button{padding-inline:5px;font-size:12.5px}
+ .contact a[href^=mailto]{position:relative;width:var(--game-size)}
+ .contact a[href^=mailto] span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ .contact a[href^=mailto] svg{width:19px;height:19px}
+}
+/* Keep the photograph and stickers anchored to the same frame. */
+.scene{position:relative;isolation:isolate;width:60%;max-width:328px;justify-self:center;margin-right:2%}
+.portrait{position:relative;width:100%;padding:2.7% 2.7% 5.2%;transform:rotate(-3.5deg);background:#fffcf2;border-radius:1.3%;box-shadow:0 5px 9px #4b280f21,0 2px 2px #5f3b1a22,0 0 0 1px #9a734740}
 #direct-portrait{display:block;width:100%;aspect-ratio:3/4;height:auto;object-fit:contain}
-.sticker{width:28%;position:absolute;left:-7.5%;top:-5%;transform:rotate(-9deg);filter:drop-shadow(0 2px 2px #45210f40);pointer-events:none}
-.hero-art{width:66.8%;position:absolute;right:-1.3%;bottom:1.3%;pointer-events:none;filter:drop-shadow(-1px 3px 1.5px #46200816)}
+.sticker{width:24.5%;position:absolute;left:-6.5%;top:-4%;transform:rotate(-9deg);filter:drop-shadow(0 2px 2px #45210f40);pointer-events:none}
+.hero-art{display:block;width:37%;height:auto;position:absolute;right:-17%;bottom:-4.7%;pointer-events:none;filter:drop-shadow(-1px -1px 0 #fff9e5) drop-shadow(1px 1px 0 #fff9e5) drop-shadow(0 3px 2px #46200840)}
 @media(min-width:791px){.bio[lang=zh]{max-width:26em}}
 .venue{background:#ffe4c9;color:#9d321d;border:1.4px solid #c25937;border-radius:7px;text-align:center;justify-self:start;font-size:14px;font-weight:900;line-height:1.4;letter-spacing:.01em;padding:4px 10px;min-width:94px;white-space:nowrap;display:inline-block}
 [data-category=preprint] .venue{color:#285674;background:#e0eef4;border-color:#6a93a9}
@@ -121,10 +159,8 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 ui-monospace,monos
 @media(max-width:1100px){
  :root{--width:90%;--bar:73px}
  .button{padding:9px 12px;font-size:15px;gap:6px}
- .contact{gap:10px}
- .scene{width:102%;margin-left:-1.8%}
- .hero{grid-template-columns:50.5% 49.5%}
- .hero-art{right:-.5%}
+ .scene{width:65%;margin-right:0}
+ .hero{grid-template-columns:54% 46%}
  .bio{font-size:16.5px;margin-right:7%}
  .latin{font-size:6.05vw}
  .han{font-size:2.65vw}
@@ -141,10 +177,13 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 ui-monospace,monos
  .hero{display:flex;flex-direction:column;text-align:center;padding:30px 0 62px}
  .intro{display:contents}
  .contact,h1{justify-content:center}
- .scene{order:1;width:98%;max-width:420px;margin:5px auto 0}
+ .scene{order:1;width:65%;max-width:268px;margin:13px auto 18px}
  .bio,.bio[lang=zh]{order:2;width:100%;max-width:465px;margin:17px 0 0;line-height:1.66;text-wrap:pretty;text-align:left}
  .bio.research{margin:12px 0 21px}
  .contact{order:3}
+ .game-link.pond .game-tip{left:auto;right:-6px;transform:translateY(4px)}
+ .game-link.pond:is(:hover,:focus-visible) .game-tip{transform:none}
+ .game-link.pond .game-tip:after{left:calc(100% - 25px)}
  .button{white-space:nowrap}
  .latin{font-size:clamp(40px,9.4vw,64px)}
  .han{font-size:clamp(21px,4.8vw,32px)}
@@ -173,7 +212,6 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 ui-monospace,monos
  .language{min-width:48px;padding:4px 8px;margin-left:0;font-size:14px}
  .language .icon{display:none}
  .bio{font-size:16px}
- .contact{gap:9px}
  .button{padding:9px 11px;border-radius:11px}
  .chapter-head{align-items:flex-start;flex-direction:column;gap:16px;margin-bottom:0}
  .filters{padding:0;gap:4px}
@@ -187,7 +225,6 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 ui-monospace,monos
  footer a[href^=mailto]{order:3;width:100%}
 }
 @media(max-width:420px){
- .contact{gap:7px}
  .button{font-size:13.5px;gap:5px;padding:9px 10px}
  .bio{font-size:15.5px}
  .han{font-size:21px}
@@ -198,7 +235,6 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 ui-monospace,monos
 }
 @media(max-width:370px){
  .button{padding:8px 9px;font-size:13px}
- .contact .button .icon{font-size:13px}
  nav{gap:12px}
  .brand img{width:31px}
  .language{min-width:39px;padding:4px;font-size:13px}
@@ -215,11 +251,6 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 ui-monospace,monos
  .chapter{padding:15px 0}
  article:not([hidden]){display:grid!important;grid-template-columns:95px 1fr;break-inside:avoid;padding:12px 0}
  .summary{display:none}
-}
-@media(max-width:389px){
-  .contact{gap:6px}
-  .contact .button{font-size:clamp(11px,3.48vw,13.4px);padding-inline:2.15vw;gap:4px}
-  .contact .button .icon{font-size:1em}
 }
 /* The page seam and the night sky share a background while opening. */
 #peek,#night{position:fixed;inset:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;padding:0;margin:0;overflow:hidden;isolation:isolate;--campus:url(campus.webp?v=minhang);--panorama:url(gate-lettering.svg),var(--campus);background:#091a48 center bottom/cover no-repeat;background-image:var(--panorama);color:#fff9da;border:0;border-radius:0;box-shadow:none;touch-action:none;overscroll-behavior:none}
@@ -257,7 +288,5 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 ui-monospace,monos
 @media(prefers-reduced-motion:reduce){#night[open] .wish{animation:none}}
 
 @media(max-width:360px){
- .contact{gap:5px}
- .contact .button{padding-inline:6px;font-size:12px}
  .latin{font-size:34px}
 }
