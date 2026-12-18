@@ -11,13 +11,20 @@ function setLanguage(lang){
   one('.language').setAttribute('aria-label',label('切换到中文','Switch to English'));
   one('nav').setAttribute('aria-label',label('Navigation','导航'));
   one('.hero-art').alt=label('An orange tabby studying statistics beside a little Eason Chan figurine holding red and blue balloons','橘猫在书桌前学统计，陈奕迅大头仔坐在书堆上，手里拿着红蓝气球');
+  const photoButton=one('#open-photo');
+  photoButton.title=label('View photo of Zijian Wei','查看魏子健的照片');
+  photoButton.setAttribute('aria-label',photoButton.title);
+  const plush=one('.plush');
+  plush.title=label('Drag me to the far right','沿虚线拖到最右边');
+  plush.setAttribute('aria-label',label('Drag to the far right or press Enter to open the night sky','把玩偶沿虚线拖到最右边，或按回车键打开星空'));
+  one('#night').setAttribute('aria-label',label('Night sky over Shanghai','上海夜空'));
   all('.close').forEach(b=>b.setAttribute('aria-label',label('Close','关闭')));
   try{localStorage.setItem('zw-language',html.lang)}catch{}
 }
 let lang;
 try{lang=localStorage.getItem('zw-language')}catch{}
 setLanguage(new URLSearchParams(location.search).get('lang')||lang||'en');
-one('.language').onclick=()=>{setLanguage(chinese()?'en':'zh');showSlide(current)};
+one('.language').onclick=()=>setLanguage(chinese()?'en':'zh');
 const navLinks=all('nav a[href^="#"]');
 function updateNav(){
   const atBottom=scrollY+innerHeight>=html.scrollHeight-3;
@@ -70,7 +77,7 @@ one('#copy').onclick=async()=>{
     statusText.textContent=label('Press Ctrl/Cmd + C','请按 Ctrl/Cmd + C');
   }
 };
-all('dialog').forEach(d=>{
+all('dialog:not(#night)').forEach(d=>{
   one('.close',d).onclick=()=>d.close();
   d.addEventListener('click',e=>{
     if(e.target===d&&!d.matches(':hover'))d.close();
@@ -80,61 +87,35 @@ all('dialog').forEach(d=>{
     }
   });
 });
-const viewer=one('#viewer'),scene=one('.scene'),slide=one('.slide'),shot=one('.snapshot'),art=one('.hero-art');
-const slides=[{src:art.src,en:'At the statistics desk',zh:'统计学书桌'},...(window.photos||[]).filter(p=>p.src)];
-if(slides.length===1)slides.push({src:shot.src,en:'Reviewer 2',zh:'二号审稿人'});
-let current=0;
-const dots=slides.map((item,i)=>{
-  const b=document.createElement('button');
-  b.onclick=()=>showSlide(i);
-  one('.dots').appendChild(b);
-  return b;
-});
-function showSlide(index){
-  current=(index+slides.length)%slides.length;
-  const item=slides[current];
-  const caption=label(item.en||item.zh,item.zh||item.en)||label('Photo','照片');
-  shot.hidden=current===0;
-  art.hidden=current!==0;
-  if(current){shot.src=item.src;shot.alt=caption}
-  scene.setAttribute('aria-label',label('Pictures','插画与照片'));
-  one('.prev').setAttribute('aria-label',label('Previous picture','上一张'));
-  one('.next').setAttribute('aria-label',label('Next picture','下一张'));
-  one('#current-picture').textContent=(current+1)+' / '+slides.length+' · '+caption;
-  slide.setAttribute('aria-label',label('Enlarge ','放大查看 ')+caption);
-  dots.forEach((b,i)=>{
-    b.setAttribute('aria-label',label('Show picture ','切换到第 ')+(i+1)+label('',' 张'));
-    b.setAttribute('aria-current',String(i===current));
-  });
-  if(viewer.open){
-    one('img',viewer).src=item.src;
-    one('#caption').textContent=caption;
+const viewer=one('#viewer'),portrait=one('#viewer img'),openPhoto=one('#open-photo');
+const photoList=(window.photos||[]).filter(p=>p.src);
+const photoOptions=one('.photo-options',viewer),loading=one('.loading-photo',viewer);
+const captionFor=p=>label(p.en||p.zh,p.zh||p.en)||label('Photo','照片');
+function choosePhoto(photo){
+  const title=captionFor(photo);
+  one('#caption').textContent=title;
+  portrait.alt=title;
+  all('button',photoOptions).forEach((b,i)=>b.setAttribute('aria-pressed',String(photoList[i]===photo)));
+  if(portrait.getAttribute('src')===photo.src&&portrait.naturalWidth)return;
+  loading.textContent=label('Loading photo…','照片加载中…');
+  portrait.hidden=true;
+  portrait.onload=()=>{loading.textContent='';portrait.hidden=false};
+  portrait.onerror=()=>{loading.textContent=label('Could not load the photo. Close and try again.','照片加载失败，请关闭后重试。')};
+  portrait.src=photo.src;
+}
+openPhoto.disabled=!photoList.length;
+openPhoto.onclick=()=>{
+  if(photoList.length>1){
+    photoOptions.replaceChildren(...photoList.map(p=>{
+      const button=document.createElement('button');
+      button.textContent=captionFor(p);
+      button.onclick=()=>choosePhoto(p);
+      return button;
+    }));
+    photoOptions.hidden=false;
   }
-}
-one('.prev').onclick=()=>showSlide(current-1);
-one('.next').onclick=()=>showSlide(current+1);
-for(const area of [scene,viewer]){
-  area.addEventListener('keydown',e=>{
-    if(['ArrowLeft','ArrowRight'].includes(e.key)){
-      e.preventDefault();
-      showSlide(current+(e.key==='ArrowLeft'?-1:1));
-    }
-  });
-  let start;
-  area.addEventListener('touchstart',e=>{start=e.touches.length===1?e.touches[0]:null},{passive:true});
-  area.addEventListener('touchend',e=>{
-    if(!start)return;
-    const end=e.changedTouches[0],move=end.clientX-start.clientX;
-    if(Math.abs(move)>38&&Math.abs(move)>Math.abs(end.clientY-start.clientY)*1.4){
-      if(e.cancelable)e.preventDefault();
-      showSlide(current+(move>0?-1:1));
-    }
-    start=null;
-  },{passive:false});
-}
-slide.disabled=false;
-slide.onclick=()=>{viewer.showModal();showSlide(current)};
-shot.onerror=()=>{shot.onerror=null;showSlide(0)};
-showSlide(0);
+  choosePhoto(photoList[0]);
+  viewer.showModal();
+};
 html.classList.add('js');
 updateNav();
