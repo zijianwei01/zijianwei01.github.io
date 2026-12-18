@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff4da">
+  <title>Zijian Wei · 魏子健 | Statistics at SJTU</title>
+  <meta name="description" content="Zijian Wei (魏子健), PhD student in statistics at Shanghai Jiao Tong University. Multiple testing, false discovery rate control, change-point detection and text watermarking.">
+  <link rel="icon" href="cat.svg">
+  <link rel="preload" href="statistics.webp" as="image">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="photos.js"></script>
+  <script defer src="site.js"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
+    <symbol id="scholar" viewBox="0 0 24 24"><path d="M2 9 12 4l10 5-10 5zM6 11.5v5.2q6 4.4 12 0v-5.2M22 9v7"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .8a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.55v-2.14c-3.21.69-3.89-1.36-3.89-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.69 1.26 3.35.96.1-.75.41-1.26.74-1.55-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.05 0 0 .97-.31 3.17 1.18a11.15 11.15 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.64 1.58.24 2.76.12 3.05a4.5 4.5 0 0 1 1.18 3.1c0 4.43-2.69 5.4-5.26 5.69.42.36.79 1.07.79 2.15v3.14c0 .31.21.66.8.55A11.5 11.5 0 0 0 12 .8Z"/></symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M2.5 12h19"/></symbol>
+    <symbol id="pdf" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v6h5M8 12h8M8 16h6"/></symbol>
+    <symbol id="quote" viewBox="0 0 24 24"><path d="M4 13c0-5 2-7 6-8M4 13h6v6H4zM14 13c0-5 2-7 6-8M14 13h6v6h-6z"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M12 21V3M4 11l8-8 8 8"/></symbol>
+    <symbol id="diagonal" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+    <symbol id="x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+  </svg>
+  <a href="#main" class="skip"><span lang="en">Skip to content</span><span lang="zh">跳到正文</span></a>
+  <header>
+    <div class="wrap topbar">
+      <a class="brand" href="#about"><img src="cat.svg" width="44" height="44" alt="">Zijian Wei</a>
+      <nav aria-label="Navigation">
+        <a href="#about" aria-current="location"><span lang="en">About</span><span lang="zh">关于我</span></a>
+        <a href="#publications"><span lang="en">Publications</span><span lang="zh">论文</span></a>
+        <a href="mailto:sjtu_wescan@sjtu.edu.cn"><span lang="en">Contact</span><span lang="zh">联系我</span></a>
+      </nav>
+      <button class="language enhanced" type="button"><svg class="icon"><use href="#globe"/></svg><span lang="en">中文</span><span lang="zh">EN</span></button>
+    </div>
+  </header>
+  <main id="main">
+    <section id="about" class="wrap hero" aria-labelledby="name">
+      <div class="intro">
+        <h1 id="name"><span class="latin">Zijian Wei<svg class="swoosh" viewBox="0 0 360 22" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M1 15Q95 -1 242 3Q363 6 358 10Q337 10 292 8Q118 3 2 19Q-1 18 1 15ZM107 19Q178 9 311 12Q336 14 284 15Q202 14 107 21Z"/></svg></span>
+          <span class="han">魏子健<svg aria-hidden="true" viewBox="0 0 30 32"><path d="m3 14 6-11m2 16 14-9m-9 16 11-1"/></svg></span>
+        </h1>
+        <div class="role"><span lang="en">PhD Student in Statistics</span><span lang="zh">统计学博士生</span></div>
+        <div class="school"><span lang="en">School of Mathematical Sciences<br>Shanghai Jiao Tong University</span><span lang="zh">上海交通大学数学科学学院</span></div>
+        <p class="bio" lang="en">I study multiple testing and false discovery rate control, with applications to change-point detection and watermarking in AI-generated text.</p>
+        <p class="bio" lang="zh">我研究多重检验与错误发现率控制，关注如何定位时间序列中的变点，以及如何识别 AI 生成文本中带有水印的片段。</p>
+        <div class="contact">
+          <a class="button primary" href="https://scholar.google.com/citations?user=G1KJ0OoAAAAJ&amp;hl=en" target="_blank" rel="noopener"><svg class="icon"><use href="#scholar"/></svg><span lang="en">Google Scholar</span><span lang="zh">谷歌学术</span></a>
+          <a class="button" href="https://github.com/zijianwei01" target="_blank" rel="noopener"><svg class="icon"><use href="#github"/></svg>GitHub</a>
+          <a class="button" href="mailto:sjtu_wescan@sjtu.edu.cn" title="sjtu_wescan@sjtu.edu.cn"><svg class="icon"><use href="#mail"/></svg><span lang="en">Email</span><span lang="zh">邮箱</span></a>
+        </div>
+      </div>
+      <div class="scene" role="group" aria-label="Pictures">
+        <button class="slide" aria-haspopup="dialog" disabled>
+          <img class="hero-art" src="statistics.webp" width="1536" height="1024" fetchpriority="high" alt="An orange tabby studying statistics beside a little Eason Chan figurine holding red and blue balloons">
+          <img class="snapshot" src="reviewer.webp" loading="lazy" alt="Reviewer 2" hidden>
+        </button>
+        <div class="switcher enhanced">
+          <button class="prev" aria-label="Previous"><svg class="icon"><use href="#down"/></svg></button>
+          <div class="dots"></div>
+          <button class="next" aria-label="Next"><svg class="icon"><use href="#down"/></svg></button>
+        </div>
+        <div class="sr-only" aria-live="polite" id="current-picture"></div>
+      </div>
+    </section>
+    <section id="publications" class="wrap chapter" aria-labelledby="papers-title">
+      <div class="chapter-head">
+        <h2 id="papers-title"><img src="books.webp" width="55" height="55" alt=""><span lang="en">Publications</span><span lang="zh">学术论文</span></h2>
+        <div class="filters enhanced" role="group" aria-labelledby="papers-title">
+          <button data-filter="all" aria-pressed="true"><span lang="en">All</span><span lang="zh">全部</span></button>
+          <button data-filter="conference" aria-pressed="false"><span lang="en">Conference</span><span lang="zh">会议论文</span></button>
+          <button data-filter="preprint" aria-pressed="false"><span lang="en">Preprints</span><span lang="zh">预印本</span></button>
+        </div>
+      </div>
+      <div id="papers">
+        <article data-category="conference" id="fissionguard">
+          <span class="venue">ICLR 2027</span>
+          <div>
+            <h3><a href="https://arxiv.org/abs/2610.11625" target="_blank" rel="noopener">FissionGuard: Testing Local Watermark Proportions with FDR Control</a></h3>
+            <p class="authors"><strong>Zijian Wei</strong>, Yajie Bao, Haojie Ren, Zhen Chen</p>
+            <div class="actions">
+              <a href="https://arxiv.org/abs/2610.11625" target="_blank" rel="noopener">arXiv 2026 <svg class="icon"><use href="#diagonal"/></svg></a>
+              <a href="https://arxiv.org/pdf/2610.11625" target="_blank" rel="noopener"><svg class="icon"><use href="#pdf"/></svg>PDF</a>
+            </div>
+            <div class="summary" hidden>
+              <p lang="en">A detector can flag a passage even if only a few tokens carry a watermark. FissionGuard separates the evidence used to locate a passage from the evidence used to test whether its watermarked fraction exceeds a chosen threshold. It controls the false discovery rate across reported passages under the watermark model.</p>
+              <p lang="zh">检测器可能仅凭几个带水印的词元就标记整段文本。FissionGuard 把定位片段和检验水印比例所用的证据分开，判断局部水印比例是否超过给定阈值，并在文中的水印模型下控制所报告片段的错误发现率。</p>
+            </div>
+            <template class="bib">@article{wei2026fissionguard,
+  title = {{FissionGuard}: Testing Local Watermark Proportions with {FDR} Control},
+  author = {Wei, Zijian and Bao, Yajie and Ren, Haojie and Chen, Zhen},
+  journal = {arXiv preprint arXiv:2610.11625},
+  year = {2026},
+  url = {https://arxiv.org/abs/2610.11625}
+}</template>
+          </div>
+        </article>
+        <article data-category="preprint" id="gaussian">
+          <a class="venue" href="https://arxiv.org/abs/2611.40273" target="_blank" rel="noopener">arXiv 2026</a>
+          <div>
+            <h3><a href="https://arxiv.org/abs/2611.40273" target="_blank" rel="noopener">Uniform FDR consistency of the Benjamini-Hochberg procedure under Gaussian dependence</a></h3>
+            <p class="authors"><strong>Zijian Wei</strong></p>
+            <div class="actions">
+              <a href="https://arxiv.org/pdf/2611.40273" target="_blank" rel="noopener"><svg class="icon"><use href="#pdf"/></svg>PDF</a>
+            </div>
+            <div class="summary" hidden>
+              <p lang="en">How small can we make the false discovery rate by lowering the nominal level q? For two-sided Benjamini–Hochberg tests with jointly Gaussian true nulls, I prove a uniform upper bound of order q log(1/q). This rate is sharp when the alternatives are unrestricted.</p>
+              <p lang="zh">把名义水平 q 调低，错误发现率能降到多小？对于双侧 Benjamini–Hochberg 检验，当真零假设对应的统计量联合高斯时，我证明了 q log(1/q) 阶的一致上界。若不限制备择分布，这个阶无法再改进。</p>
+            </div>
+            <template class="bib">@article{wei2026uniform,
+  title = {Uniform {FDR} consistency of the {Benjamini-Hochberg} procedure under {Gaussian} dependence},
+  author = {Wei, Zijian},
+  journal = {arXiv preprint arXiv:2611.40273},
+  year = {2026},
+  url = {https://arxiv.org/abs/2611.40273}
+}</template>
+          </div>
+        </article>
+        <article data-category="preprint" id="pois">
+          <a class="venue" href="https://arxiv.org/abs/2610.10271" target="_blank" rel="noopener">arXiv 2026</a>
+          <div>
+            <h3><a href="https://arxiv.org/abs/2610.10271" target="_blank" rel="noopener">Interval Localization for Multiple Change-points with Error Rate Control</a></h3>
+            <p class="authors"><strong>Zijian Wei</strong>, Yajie Bao, Haojie Ren, Nan Chen</p>
+            <div class="actions">
+              <a href="https://arxiv.org/pdf/2610.10271" target="_blank" rel="noopener"><svg class="icon"><use href="#pdf"/></svg>PDF</a>
+            </div>
+            <div class="summary" hidden>
+              <p lang="en">Which intervals reported by a detector contain a real change? Our methods use order-preserving sample splitting and permutation tests to control the expected fraction of retained intervals that contain no change-point. POIS+ uses evidence from the detection step to weight the tests.</p>
+              <p lang="zh">检测器找出的区间里，哪些确实含有变点？我们用保序样本拆分和置换检验，控制保留区间中不含变点的区间所占比例的期望。POIS+ 进一步利用检测阶段的证据对检验加权。</p>
+            </div>
+            <template class="bib">@article{wei2026interval,
+  title = {Interval Localization for Multiple Change-points with Error Rate Control},
+  author = {Wei, Zijian and Bao, Yajie and Ren, Haojie and Chen, Nan},
+  journal = {arXiv preprint arXiv:2610.10271},
+  year = {2026},
+  url = {https://arxiv.org/abs/2610.10271}
+}</template>
+          </div>
+        </article>
+        <article data-category="conference" id="egai">
+          <a class="venue" href="https://proceedings.mlr.press/v267/zhang25cd.html" target="_blank" rel="noopener">ICML 2025</a>
+          <div>
+            <h3><a href="https://proceedings.mlr.press/v267/zhang25cd.html" target="_blank" rel="noopener">e-GAI: e-value-based Generalized α-Investing for Online False Discovery Rate Control</a></h3>
+            <p class="authors">Yifan Zhang, <strong>Zijian Wei</strong>, Haojie Ren, Changliang Zou</p>
+            <div class="actions">
+              <a href="https://arxiv.org/abs/2506.01452" target="_blank" rel="noopener">arXiv <svg class="icon"><use href="#diagonal"/></svg></a>
+              <a href="https://arxiv.org/pdf/2506.01452" target="_blank" rel="noopener"><svg class="icon"><use href="#pdf"/></svg>PDF</a>
+              <a href="https://github.com/zijianwei01/e-GAI" target="_blank" rel="noopener"><svg class="icon"><use href="#github"/></svg><span lang="en">Code</span><span lang="zh">代码</span></a>
+            </div>
+            <div class="summary" hidden>
+              <p lang="en">When hypotheses arrive one at a time, each decision affects how much evidence the next test needs. We use e-values to adapt the testing levels to earlier decisions and their costs. The resulting procedures control the online false discovery rate even under arbitrary dependence.</p>
+              <p lang="zh">假设依次到达时，前面的检验决定会影响后续检验的阈值。我们基于 e 值，按照以往拒绝的假设和检验代价动态分配检验水平，在任意依赖结构下控制在线错误发现率。</p>
+            </div>
+            <template class="bib">@inproceedings{pmlr-v267-zhang25cd,
+  title = {e-{GAI}: e-value-based Generalized $\alpha$-Investing for Online False Discovery Rate Control},
+  author = {Zhang, Yifan and Wei, Zijian and Ren, Haojie and Zou, Changliang},
+  booktitle = {Proceedings of the 42nd International Conference on Machine Learning},
+  series = {Proceedings of Machine Learning Research},
+  volume = {267},
+  pages = {76308--76331},
+  publisher = {PMLR},
+  year = {2025},
+  url = {https://proceedings.mlr.press/v267/zhang25cd.html}
+}</template>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span>© Zijian Wei</span>
+    <a href="mailto:sjtu_wescan@sjtu.edu.cn"><svg class="icon"><use href="#mail"/></svg>sjtu_wescan@sjtu.edu.cn</a>
+    <a href="#about" class="to-top"><span lang="en">Back to top</span><span lang="zh">返回顶部</span><svg class="icon"><use href="#arrow"/></svg></a>
+  </footer>
+  <dialog id="citation" aria-labelledby="bibtitle">
+    <div class="dialog-head"><h2 id="bibtitle">BibTeX</h2><button class="close" aria-label="Close"><svg class="icon"><use href="#x"/></svg></button></div>
+    <pre tabindex="0"></pre>
+    <button class="button primary" id="copy"><span lang="en">Copy BibTeX</span><span lang="zh">复制引用</span></button>
+    <span role="status"></span>
+  </dialog>
+  <dialog id="viewer" aria-labelledby="caption">
+    <div class="dialog-head"><span id="caption"></span><button class="close" aria-label="Close"><svg class="icon"><use href="#x"/></svg></button></div>
+    <img alt="">
+  </dialog>
+</body>
+</html>
