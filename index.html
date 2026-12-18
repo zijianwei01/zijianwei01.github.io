@@ -41,9 +41,9 @@
   </script>
   <link rel="icon" href="cat.svg">
   <link rel="preload" href="statistics.webp" as="image">
-  <link rel="stylesheet" href="style.css?v=recent">
+  <link rel="stylesheet" href="style.css?v=static-portrait">
   <script defer src="photos.js?v=portrait"></script>
-  <script defer src="site.js?v=minhang"></script>
+  <script defer src="site.js?v=static-portrait"></script>
   <script defer src="night.js?v=minhang"></script>
 </head>
 <body>
@@ -88,10 +88,10 @@
         </div>
       </div>
       <div class="scene">
-        <button id="open-photo" type="button" aria-haspopup="dialog" aria-controls="viewer" disabled>
+        <div class="portrait">
           <img id="direct-portrait" src="zijian-wei.jpg" width="2736" height="3648" fetchpriority="high" alt="Zijian Wei">
           <img class="sticker" src="fear-and-dreams.svg" width="200" height="200" alt="" draggable="false">
-        </button>
+        </div>
         <img class="hero-art" src="statistics.webp" width="1332" height="888" fetchpriority="high" alt="An orange tabby studying statistics beside a little Eason Chan figurine holding red and blue balloons">
       </div>
     </section>
@@ -217,14 +217,6 @@
     <pre tabindex="0"></pre>
     <button class="button primary" id="copy"><span lang="en">Copy BibTeX</span><span lang="zh">复制引用</span></button>
     <span role="status"></span>
-  </dialog>
-  <dialog id="viewer" aria-labelledby="caption">
-    <div class="dialog-head"><span id="caption"></span><button class="close" aria-label="Close"><svg class="icon"><use href="#x"/></svg></button></div>
-    <div class="photo-options" hidden></div>
-    <div class="photo-frame">
-      <span class="loading-photo" role="status"></span>
-      <img alt="">
-    </div>
   </dialog>
 </body>
 </html>
