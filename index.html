@@ -41,9 +41,9 @@
   </script>
   <link rel="icon" href="cat.svg">
   <link rel="preload" href="statistics.webp" as="image">
-  <link rel="stylesheet" href="style.css?v=siyuan">
+  <link rel="stylesheet" href="style.css?v=book1">
   <script defer src="photos.js?v=portrait"></script>
-  <script defer src="site.js?v=play"></script>
+  <script defer src="site.js?v=book1"></script>
   <script defer src="night.js?v=minhang"></script>
 </head>
 <body>
@@ -249,9 +249,56 @@
   </main>
   <footer class="wrap">
     <span>© Zijian Wei</span>
-    <a href="mailto:sjtu_wescan@sjtu.edu.cn"><svg class="icon"><use href="#mail"/></svg>sjtu_wescan@sjtu.edu.cn</a>
+    <div class="footer-mail">
+      <a href="mailto:sjtu_wescan@sjtu.edu.cn"><svg class="icon"><use href="#mail"/></svg>sjtu_wescan@sjtu.edu.cn</a>
+      <button type="button" id="signbook" aria-haspopup="dialog" aria-controls="guestbook">
+        <svg viewBox="0 0 44 44" aria-hidden="true" stroke="#47281f" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+          <g transform="rotate(-8 22 22)">
+            <rect x="6" y="7" width="27" height="33" rx="4" fill="#489f98"/>
+            <rect x="8" y="7" width="25" height="30" rx="3" fill="#fffce8"/>
+            <path d="M9 4h22a2 2 0 0 1 2 2v27H9a3 3 0 0 0-3 3V7a3 3 0 0 1 3-3Z" fill="#81d1bf"/>
+            <path d="M12 5v27M16 36v6l3-2 3 2v-6" fill="#fa735c"/>
+            <rect x="15" y="9" width="14" height="13" rx="2" fill="#fff8e0" stroke-width="1.4"/>
+            <path d="M22 19c-2-1-6-5-3-6.6 1-.6 2.5-.3 3 1 1-1.5 2.3-1.6 3.2-.8 2.4 2.1-1.6 5.1-3.2 6.4Z" fill="#ee593f" stroke="none"/>
+          </g>
+          <g transform="rotate(32 33 23)"><rect x="30" y="6" width="7" height="23" rx="2" fill="#ffcb52"/><path d="M30 13h7v-5a3.5 3.5 0 0 0-7 0Z" fill="#f27658"/><path d="M30 29l3.5 8 3.5-8Z" fill="#fff5d5"/><path d="M32.5 34h2"/></g>
+        </svg>
+        <span class="game-tip"><span lang="en">Guestbook</span><span lang="zh">留言簿</span></span>
+      </button>
+    </div>
     <a href="#about" class="to-top"><span lang="en">Back to top</span><span lang="zh">返回顶部</span><svg class="icon"><use href="#arrow"/></svg></a>
   </footer>
+  <dialog id="guestbook" aria-labelledby="guest-title">
+    <div class="dialog-head">
+      <h2 id="guest-title"><span lang="en">Guestbook</span><span lang="zh">留言簿</span></h2>
+      <button type="button" class="close" aria-label="Close" autofocus><svg class="icon"><use href="#x"/></svg></button>
+    </div>
+    <form id="note-form">
+      <label><span lang="zh">昵称（选填）</span><span lang="en">Name (optional)</span>
+        <input name="nickname" maxlength="24" autocomplete="off">
+      </label>
+      <label><span lang="zh">想说的话</span><span lang="en">Your note</span>
+        <textarea id="note-text" name="message" rows="3" maxlength="400" required></textarea>
+      </label>
+      <div class="note-meta"><span lang="zh">审核通过后公开，请勿填写联系方式。</span><span lang="en">Notes are public after review. Please omit contact details.</span><output for="note-text">0 / 400</output></div>
+      <div class="note-send">
+        <p role="status" aria-live="polite"></p>
+        <button type="submit" class="button primary"><span lang="en">Leave a note</span><span lang="zh">写下留言</span></button>
+      </div>
+    </form>
+    <section class="notes" aria-labelledby="notes-label">
+      <h3 id="notes-label"><span lang="zh">访客留言</span><span lang="en">Visitor notes</span></h3>
+      <div id="note-list" aria-live="polite"></div>
+      <button id="more-notes" hidden type="button"><span lang="zh">查看更多</span><span lang="en">More notes</span></button>
+    </section>
+    <details class="visitor-privacy">
+      <summary><span lang="zh">访问统计与隐私</span><span lang="en">Visitor statistics and privacy</span></summary>
+      <p lang="zh">本站用浏览器随机标识统计访客和游戏玩家，保存去重摘要、访问日期和国家或地区。统计库不保存原始 IP。留言仅在审核后公开，与访问记录分开保存。</p>
+      <p lang="en">A random browser ID helps count visitors and players. The statistics database stores a digest, dates and country or region, with no raw IP addresses. Guestbook entries are stored separately and published only after review.</p>
+      <label><input type="checkbox" id="skip-stats"> <span lang="zh">不再统计这个浏览器的访问和开局</span><span lang="en">Exclude future visits and plays from this browser</span></label>
+      <p id="stat-pref" role="status"></p>
+    </details>
+  </dialog>
   <div id="peek" aria-hidden="true" hidden></div>
   <dialog id="night" aria-label="Night sky">
     <canvas aria-hidden="true"></canvas>

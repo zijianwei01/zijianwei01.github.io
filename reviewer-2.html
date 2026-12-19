@@ -997,6 +997,116 @@ html.quiet *,html.quiet ::before,html.quiet ::after{animation:none!important;tra
 
 </style>
 <link rel="canonical" href="https://zijianwei01.github.io/reviewer-2.html">
+<style>.player-total{align-items:center;display:flex;justify-content:center;gap:5px;position:absolute;right:0;top:calc(100% + 10px);padding:5px 10px;border:2px solid #45291d;color:#43261a;background:#fff7df;box-shadow:1px 2px 0 #43261a;z-index:3;border-radius:15px;font:600 14px/1.26 system-ui,sans-serif;letter-spacing:0;white-space:nowrap;font-variant-numeric:tabular-nums}
+.player-total svg{width:18px;height:18px;flex:none;color:#0b766d;stroke-width:2.1}
+.topline .player-total{right:15px}
+@media(max-width:940px),(max-height:625px){
+ .player-total{padding:4px 7px;font-size:13px;gap:4px;top:calc(100% + 7px)}
+ .player-total svg{width:16px;height:16px}
+}
+@media(max-width:640px) and (orientation:portrait),(max-aspect-ratio:4/5){
+ .topline .player-total{top:0;right:9px}
+ .topline{padding-right:130px}
+ .topline .settings{margin-left:auto}
+ .topline .record{position:absolute;top:40px;left:9px;font-size:11px}
+ .topline .record img{height:15px}
+ #home .topline:has(.record) ~ h1{top:max(104px,13.5%)}
+ #home h1{top:max(89px,11.5%)}
+}
+@media(max-width:490px) and (orientation:portrait),(max-aspect-ratio:4/5){
+ .topline .settings{margin-left:0}
+ .topline{justify-content:flex-start}
+}
+@media(max-height:700px) and (orientation:portrait){
+ #home .topline:has(.record) ~ h1{top:102px}
+ .cover .player-total{top:calc(100% + 5px);font-size:12px;padding:2px 6px}
+}
+@media(max-height:500px) and (orientation:landscape){
+ .cover .player-total{right:calc(100% + 12px);top:2px}
+}
+@media(max-aspect-ratio:1/1){
+ .cover .tools{left:5vw;right:5vw;justify-content:flex-start}
+ .cover .mast{top:calc(2.25svh + 48px);left:5.5vw;font-size:14px}
+ .cover .player-total{top:3px;right:0;padding:5px 8px;font-size:13px}
+}
+@media(max-width:375px) and (orientation:portrait){
+ .cover .tools{gap:6px}
+ .cover .tools .circle{width:32px;height:32px}
+ .cover .mast{top:calc(2.25svh + 42px)}
+ .cover .player-total{font-size:12px;padding:5px;top:0}
+ .topline .player-total{font-size:12px;padding:5px}
+}
+@media(max-height:590px) and (orientation:portrait){
+ .cover .mast{display:none}
+}
+</style>
+<script>(() => {
+ 'use strict';
+ const kind = 'reviewer';
+ const api = 'https://zijianwei-home-insights.jiayawu-stat.chatgpt.site';
+ const local = location.hostname==='127.0.0.1' && api.startsWith('http://127.0.0.1:');
+ const active = (local || location.origin==='https://zijianwei01.github.io') && !!api;
+ const track = active && !navigator.globalPrivacyControl && navigator.doNotTrack!=='1' && window.doNotTrack!=='1';
+ const lang = () => document.documentElement.lang.startsWith('zh');
+ const choose = (zh,en) => lang()?zh:en;
+ let id;
+ function visitor(){
+   if(id)return id;
+   try{
+     const key='zw-visitor-v1';
+     const old=localStorage.getItem(key);
+     if(old && /^[0-9a-f-]{36}$/.test(old))return id=old;
+     const value=crypto.randomUUID();
+     localStorage.setItem(key,value);
+     return id=value;
+   }catch{ return null }
+ }
+ async function request(path,body){
+   if(!active)throw new Error('offline');
+   const options={credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',signal:AbortSignal.timeout(10000)};
+   if(body)Object.assign(options,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),keepalive:true});
+   const response=await fetch(api+path,options);
+   if(!response.ok)throw new Error(String(response.status));
+   return response.json();
+ }
+ let players,reported=false,sending=false;
+ function render(){
+   const label=document.querySelector('[data-players]');
+   if(!label)return;
+   const count=Number.isSafeInteger(players) && players>=0?players.toLocaleString('en-US'):players===null?'—':'…';
+   label.textContent=choose(count+' 人玩过',count+(players===1?' player':' players'));
+   label.parentElement.title=players===null?choose('人数暂不可用','Player count unavailable'):
+     choose('累计开局人数，按浏览器去重','Players who started a game, counted once per browser');
+ }
+ async function start(){
+   try{if(localStorage.getItem('zw-opt-out')==='1')return}catch{return}
+   if(!track || reported || sending || !visitor())return;
+   sending=true;
+   try{
+     const result=await request('/api/visit',{kind,id});
+     reported=true;
+     if(kind!=='home'){players=result.count;render()}
+   }catch{}finally{sending=false}
+ }
+ async function total(){
+   if(kind==='home')return;
+   try{
+     const result=await request('/api/players?game='+kind);
+     if(!Number.isSafeInteger(result.count))throw new Error();
+     players=Math.max(players||0,result.count);
+   }catch{if(players===undefined)players=null}
+   render();
+ }
+ function onView(){
+   if(document.visibilityState!=='visible')return;
+   if(kind==='home')start();else total();
+ }
+ if(kind==='home')window.zwBook={request,choose,active,track};
+ else window.zwPlayers={start,render};
+ document.addEventListener('visibilitychange',onView);
+ onView();
+})();
+</script>
 </head>
 <body>
 <main id="game"></main>
@@ -3236,6 +3346,13 @@ function render(){
  main.className=(['new','jobs'].includes(page)?conf:page!=='home'&&s?.conf)?'conference':'journal';
  main.innerHTML=({home,jobs,new:newGame,play:board,camp,lab,replies,fork,finding:lab,case:caseNote,answer:caseNote,event:interlude,offer:interlude,floor,end})[page]();
  if(english)localize(main);
+ if(page==='home'){
+  main.querySelector('.cover .tools').insertAdjacentHTML('beforeend',`<span class="player-total" role="status">
+      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+      <circle cx="9" cy="7.5" r="3.6"/><path d="M2 20c0-8 14-8 14 0M16 5a3.3 3.3 0 0 1 0 6M18 14q4 1 4 6"/></svg>
+      <span data-players>…</span></span>`);
+  window.zwPlayers?.render();
+ }
  if(page==='replies')retaliation();
  if(focus&&document.activeElement===document.body&&keynav)
   main.querySelector('[data-a="'+focus+'"]')?.focus({preventScroll:true});
@@ -3432,7 +3549,7 @@ function act(action){
  case 'log':log();break;
  case 'help':help();break;
  case 'home':save();go('home');if(!canSave&&s)notify('浏览器禁止存档，请勿关闭页面');break;
- case 'resume':go(s.phase);break;
+ case 'resume':go(s.phase);window.zwPlayers?.start();break;
  case 'new':go('new');break;
  case 'topic':topic=i;render();break;
  case 'journal':case 'conference':conf=a==='conference';venue=conf?2:0;render();break;
@@ -3456,7 +3573,7 @@ function act(action){
    confirmAction('另投一篇？','新稿件会替换尚未完成的返修进度，收藏的邮票会保留。','寄出新稿','先不投了','replace');break
   }
   // fall through
- case 'replace':s=E.create(topic,venue,role);book.lastRole=role;undo=null;save();go('play');if(!canSave)notify('浏览器禁止存档，请勿关闭页面');break;
+ case 'replace':s=E.create(topic,venue,role);book.lastRole=role;undo=null;save();go('play');window.zwPlayers?.start();if(!canSave)notify('浏览器禁止存档，请勿关闭页面');break;
  case 'issue':if(!E.done(s.issues[i])){
   s.target=i;s.encouragement='';
   const purred=E.actor(s,i)===0&&++taps>=3&&E.pet(s,i);if(purred){notify(E.secrets[0][2],2400);chime('solved')}

@@ -1,5 +1,5 @@
 @font-face{font-family:Cap;src:url(caprasimo.woff2) format('woff2');font-display:swap}
-@font-face{font-family:Kuaile;src:url(kuaile.woff2?v=siyuan) format('woff2');font-display:swap}
+@font-face{font-family:Kuaile;src:url(kuaile.woff2?v=book1) format('woff2');font-display:swap}
 @font-face{font-family:Nunito;src:url(nunito.woff2) format('woff2');font-weight:400 900;font-display:swap}
 :root{--ink:#40261c;--rust:#b83c22;--red:#d44425;--butter:#ffce64;--paper:#fff4dd;--muted:#614632;--rule:#c8a981;--display:Cap,Kuaile,Georgia,serif;--body:Nunito,'PingFang SC','Microsoft YaHei',sans-serif;--width:min(86%,1140px);--bar:80px;color:var(--ink);font:550 17px/1.52 var(--body);scroll-padding-top:var(--bar);background:#fff8e9}
 *{box-sizing:border-box}
@@ -223,7 +223,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 ui-monospace,monos
  .actions{font-size:14px;gap:5px 14px}
  .summary{margin-top:0}
  footer{flex-wrap:wrap;gap:14px;padding:24px 0}
- footer a[href^=mailto]{order:3;width:100%}
+ footer .footer-mail{order:3;width:100%}
 }
 @media(max-width:420px){
  .button{font-size:13.5px;gap:5px;padding:9px 10px}
@@ -291,3 +291,40 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 ui-monospace,monos
 @media(max-width:360px){
  .latin{font-size:34px}
 }
+
+/* Compact notebook at the end of the contact line */
+.footer-mail,.note-meta,.note-send,.note-by{display:flex;align-items:center;gap:12px}
+#signbook{position:relative;width:38px;height:38px;display:grid;place-items:center;border-radius:10px;transform:rotate(4deg);transition:transform .16s,box-shadow .16s}
+#signbook svg{display:block;width:35px;height:35px;filter:drop-shadow(0 1px #47281f34)}
+#signbook:is(:hover,:focus-visible){transform:translateY(-2px);background:#fff8d4;box-shadow:0 0 0 2px #fff4b9,0 0 12px 4px #ffbd3d}
+#signbook:is(:hover,:focus-visible) .game-tip{opacity:1;transform:translate(-50%,0)}
+#guestbook{width:min(92vw,540px);max-height:88svh;overscroll-behavior:contain;padding:clamp(16px,4vw,28px);background:linear-gradient(132deg,#fff2d3,#fffaf0 65%);text-align:left}
+#guestbook .dialog-head{border-bottom:2px dashed var(--rule);padding-bottom:12px}
+#guestbook .dialog-head:before{content:"";width:14px;height:29px;background:#e65b41;clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%);align-self:flex-start}
+#guestbook .close{margin-left:auto}
+#guestbook h2{margin-right:auto;line-height:1.3}
+#note-form{display:grid;gap:14px;margin:17px 0 21px;font:750 16px/1.45 var(--body)}
+#note-form input,#note-form textarea{display:block;width:100%;background:#fffdf7;border:1.5px solid #ad8d65;color:var(--ink);font:550 16px/1.5 var(--body);border-radius:9px;padding:8px 11px;margin-top:5px}
+#note-form textarea{resize:vertical;min-height:88px}
+#note-form :is(input,textarea):focus{outline:2px solid #188576;outline-offset:1px}
+.note-meta,.note-send,.note-by{font-size:14px;justify-content:space-between;line-height:1.5}
+.note-meta{margin-top:-7px;color:var(--muted);font-weight:600}
+.note-meta output,.note-send button{flex:none;white-space:nowrap}
+.note-send p{font-weight:750;color:#106355}
+.note-send p.problem{color:#a93320}
+.note-send .button:disabled{opacity:.68;cursor:wait}
+.notes{border-top:2px dashed var(--rule);padding-top:15px;font-size:16px}
+.notes h3{font:400 21px/1.45 var(--display);margin:0 0 6px}
+.note{padding:10px 0;border-bottom:1px solid #d6c4a3;overflow-wrap:anywhere}
+.note:last-child{border:0}
+.note-by b{font-weight:850;color:#11665d}
+.note-by time{color:var(--muted);flex:none}
+.note p{white-space:pre-wrap;line-height:1.55;margin-top:3px}
+#more-notes{color:var(--rust);font-weight:800;padding:10px 0}
+@media(max-width:375px){.footer-mail{gap:6px}.footer-mail a{font-size:13px}#signbook .game-tip{left:24%}}
+@media print{#signbook{display:none}}
+.visitor-privacy{font-weight:600;font-size:14px;line-height:1.5;color:var(--muted);margin-top:18px}
+.visitor-privacy summary{cursor:pointer;width:fit-content}
+.visitor-privacy p{margin:8px 0}
+.visitor-privacy label{display:flex;gap:6px;align-items:center;color:var(--ink)}
+.visitor-privacy input{accent-color:#11665d;width:17px;height:17px;margin:0}

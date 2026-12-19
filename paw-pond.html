@@ -292,6 +292,116 @@ h1:lang(en){font-size:min(4.65cqw,56px);white-space:nowrap;gap:.25em}
 }
 </style>
 <link rel="canonical" href="https://zijianwei01.github.io/paw-pond.html">
+<style>.player-total{align-items:center;display:flex;justify-content:center;gap:5px;position:absolute;right:0;top:calc(100% + 10px);padding:5px 10px;border:2px solid #45291d;color:#43261a;background:#fff7df;box-shadow:1px 2px 0 #43261a;z-index:3;border-radius:15px;font:600 14px/1.26 system-ui,sans-serif;letter-spacing:0;white-space:nowrap;font-variant-numeric:tabular-nums}
+.player-total svg{width:18px;height:18px;flex:none;color:#0b766d;stroke-width:2.1}
+.topline .player-total{right:15px}
+@media(max-width:940px),(max-height:625px){
+ .player-total{padding:4px 7px;font-size:13px;gap:4px;top:calc(100% + 7px)}
+ .player-total svg{width:16px;height:16px}
+}
+@media(max-width:640px) and (orientation:portrait),(max-aspect-ratio:4/5){
+ .topline .player-total{top:0;right:9px}
+ .topline{padding-right:130px}
+ .topline .settings{margin-left:auto}
+ .topline .record{position:absolute;top:40px;left:9px;font-size:11px}
+ .topline .record img{height:15px}
+ #home .topline:has(.record) ~ h1{top:max(104px,13.5%)}
+ #home h1{top:max(89px,11.5%)}
+}
+@media(max-width:490px) and (orientation:portrait),(max-aspect-ratio:4/5){
+ .topline .settings{margin-left:0}
+ .topline{justify-content:flex-start}
+}
+@media(max-height:700px) and (orientation:portrait){
+ #home .topline:has(.record) ~ h1{top:102px}
+ .cover .player-total{top:calc(100% + 5px);font-size:12px;padding:2px 6px}
+}
+@media(max-height:500px) and (orientation:landscape){
+ .cover .player-total{right:calc(100% + 12px);top:2px}
+}
+@media(max-aspect-ratio:1/1){
+ .cover .tools{left:5vw;right:5vw;justify-content:flex-start}
+ .cover .mast{top:calc(2.25svh + 48px);left:5.5vw;font-size:14px}
+ .cover .player-total{top:3px;right:0;padding:5px 8px;font-size:13px}
+}
+@media(max-width:375px) and (orientation:portrait){
+ .cover .tools{gap:6px}
+ .cover .tools .circle{width:32px;height:32px}
+ .cover .mast{top:calc(2.25svh + 42px)}
+ .cover .player-total{font-size:12px;padding:5px;top:0}
+ .topline .player-total{font-size:12px;padding:5px}
+}
+@media(max-height:590px) and (orientation:portrait){
+ .cover .mast{display:none}
+}
+</style>
+<script>(() => {
+ 'use strict';
+ const kind = 'lake';
+ const api = 'https://zijianwei-home-insights.jiayawu-stat.chatgpt.site';
+ const local = location.hostname==='127.0.0.1' && api.startsWith('http://127.0.0.1:');
+ const active = (local || location.origin==='https://zijianwei01.github.io') && !!api;
+ const track = active && !navigator.globalPrivacyControl && navigator.doNotTrack!=='1' && window.doNotTrack!=='1';
+ const lang = () => document.documentElement.lang.startsWith('zh');
+ const choose = (zh,en) => lang()?zh:en;
+ let id;
+ function visitor(){
+   if(id)return id;
+   try{
+     const key='zw-visitor-v1';
+     const old=localStorage.getItem(key);
+     if(old && /^[0-9a-f-]{36}$/.test(old))return id=old;
+     const value=crypto.randomUUID();
+     localStorage.setItem(key,value);
+     return id=value;
+   }catch{ return null }
+ }
+ async function request(path,body){
+   if(!active)throw new Error('offline');
+   const options={credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',signal:AbortSignal.timeout(10000)};
+   if(body)Object.assign(options,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),keepalive:true});
+   const response=await fetch(api+path,options);
+   if(!response.ok)throw new Error(String(response.status));
+   return response.json();
+ }
+ let players,reported=false,sending=false;
+ function render(){
+   const label=document.querySelector('[data-players]');
+   if(!label)return;
+   const count=Number.isSafeInteger(players) && players>=0?players.toLocaleString('en-US'):players===null?'—':'…';
+   label.textContent=choose(count+' 人玩过',count+(players===1?' player':' players'));
+   label.parentElement.title=players===null?choose('人数暂不可用','Player count unavailable'):
+     choose('累计开局人数，按浏览器去重','Players who started a game, counted once per browser');
+ }
+ async function start(){
+   try{if(localStorage.getItem('zw-opt-out')==='1')return}catch{return}
+   if(!track || reported || sending || !visitor())return;
+   sending=true;
+   try{
+     const result=await request('/api/visit',{kind,id});
+     reported=true;
+     if(kind!=='home'){players=result.count;render()}
+   }catch{}finally{sending=false}
+ }
+ async function total(){
+   if(kind==='home')return;
+   try{
+     const result=await request('/api/players?game='+kind);
+     if(!Number.isSafeInteger(result.count))throw new Error();
+     players=Math.max(players||0,result.count);
+   }catch{if(players===undefined)players=null}
+   render();
+ }
+ function onView(){
+   if(document.visibilityState!=='visible')return;
+   if(kind==='home')start();else total();
+ }
+ if(kind==='home')window.zwBook={request,choose,active,track};
+ else window.zwPlayers={start,render};
+ document.addEventListener('visibilitychange',onView);
+ onView();
+})();
+</script>
 </head>
 <body>
 <main id="shell">
@@ -1032,7 +1142,10 @@ function intro(){
  screen='home';language();stage.className='intro'+(night?' night':'');home.hidden=false;play.hidden=true;bar.hidden=true;
  layer.hidden=true;layer.innerHTML='';stage.inert=false;
  const again=book.run;
- home.innerHTML=`<div class="pond"></div>${night?'<canvas class="home-sails" width="180" height="140" aria-hidden="true"></canvas>':''}<div class="topline">${book.best?`<div class="record">${thing(12)}${L('最高','Best')} · ${book.best} ${L('关','clear')}</div>`:'<i></i>'}${settings()}</div>
+ home.innerHTML=`<div class="pond"></div>${night?'<canvas class="home-sails" width="180" height="140" aria-hidden="true"></canvas>':''}<div class="topline">${book.best?`<div class="record">${thing(12)}${L('最高','Best')} · ${book.best} ${L('关','clear')}</div>`:'<i></i>'}${settings()}<span class="player-total" role="status">
+      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+      <circle cx="9" cy="7.5" r="3.6"/><path d="M2 20c0-8 14-8 14 0M16 5a3.3 3.3 0 0 1 0 6M18 14q4 1 4 6"/></svg>
+      <span data-players>…</span></span></div>
  <h1 aria-label="${L('思源湖底','Beneath Siyuan Lake')}"><span>${L('思源','Beneath ')}</span><em>${L('湖底','Siyuan Lake')}</em></h1>
  ${btn('routes','<span>'+entry+' · '+D.themes[entry-1][+en]+'</span><b>'+L('选关','Stages')+ico('next')+'</b>','sign')}
  <div class="roster">${D.roles.map((r,i)=>btn('pick:'+i,
@@ -1041,7 +1154,7 @@ function intro(){
  <div class="below">${again?btn('resume',ico('play')+L(`继续第 ${again.level} 关`,`Resume stage ${again.level}`),'primary resume'):''}
  ${btn('help',ico('book')+L('稿件图鉴','Field guide'),'guidebtn')}
  <span class="keys">${L('点击或','Tap or')} ${key(L('空格','Space'))} ${L('放钩','cast')}　${key('S')} ${L('技能','skill')}　${key('↑')} ${L('剪线','cut')}</span></div>`
- if(night)A.sails($('.home-sails').getContext('2d'),90,92,165,0)
+ window.zwPlayers?.render();if(night)A.sails($('.home-sails').getContext('2d'),90,92,165,0)
 }
 function routes(){
  const first=chapter*10;
@@ -1186,7 +1299,7 @@ function act(token){
  if(a==='chapter'&&screen==='routes'){chapter=i;return panel('routes')}
  if(a==='entry'&&screen==='routes'){entry=i;return intro()}
  if(a==='pick'&&screen==='home'){tune('gain');mount(D.start(i,portrait(),Date.now()>>>0,entry));return}
- if(a==='resume'&&book.run){mount(book.run);return}
+ if(a==='resume'&&book.run){mount(book.run);if(s.state==='play')window.zwPlayers?.start();return}
  if(a==='sound'){sound=!sound;unlock();tune('gain');refresh();return}
  if(a==='lang'){en=!en;rememberLang(en);refresh();return}
  if(a==='full'){(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>{});return}
@@ -1203,7 +1316,7 @@ function act(token){
  if(screen!=='field')return;
  if(a==='left'||a==='right'){if(D.move(s,a==='left'?-1:1)){update();tune('fire')}return}
  if(a==='pause'){save();panel('pause');return}
- if(['skill','cut','fire','collect'].includes(a)&&D[a](s)){flush();if(screen==='field')update();save()}
+ if(['skill','cut','fire','collect'].includes(a)&&D[a](s)){if(a==='fire')window.zwPlayers?.start();flush();if(screen==='field')update();save()}
 }
 document.addEventListener('click',e=>{
  const b=e.target.closest('button[data-a]');
